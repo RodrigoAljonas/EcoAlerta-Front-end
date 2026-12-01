@@ -1,0 +1,1097 @@
+@import url('https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+
+:root {
+  --tempestade: #081B40;   /* navy do equipamento */
+  --tinta: #081B40;        /* texto sobre o papel */
+  --papel: #FBE8CF;        /* creme do painel (fundo da página) */
+  --branco: #FBE8CF;       /* superfícies sobre o creme */
+  --agua: #FDAC2F;         /* acento de água/alerta */
+  --sirene: #FDAC2F;       /* alarme de alta visibilidade */
+  --emergencia: #FDAC2F;
+
+  --fonte-sinal: 'Allerta Stencil', sans-serif;
+  --fonte-texto: 'Archivo', sans-serif;
+  --fonte-dado: 'IBM Plex Mono', monospace;
+
+  /* faixa diagonal de sinalização (laranja/navy) */
+  --faixa: repeating-linear-gradient(-45deg, var(--sirene) 0 12px, var(--tempestade) 12px 24px);
+}
+
+/* ===== Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--tinta);
+  background: var(--papel);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--sirene);
+  color: var(--tempestade);
+}
+
+a, a:link, a:visited {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: rgba(8, 27, 64, 0.35);
+}
+
+a:hover {
+  color: var(--tempestade);
+  text-decoration-color: var(--sirene);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--sirene);
+  outline-offset: 2px;
+}
+
+.footer a {
+  text-decoration-color: rgba(251, 232, 207, 0.4);
+}
+
+/* ===== Header ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--papel);
+  padding: 1rem 1.25rem;
+}
+
+/* barra de alarme sob o header */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 6px;
+  background: var(--faixa);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-sinal);
+  font-size: 1.3rem;
+  color: var(--tinta);
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+}
+
+.logo:hover {
+  text-decoration: none;
+  color: var(--tinta);
+}
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  list-style: none;
+  margin-top: 0.75rem;
+}
+
+nav a {
+  position: relative;
+  display: block;
+  padding: 0.4rem 0.5rem;
+  font-family: var(--fonte-dado);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: none;
+  background: rgba(8, 27, 64, 0.08);
+}
+
+/* seção atual em destaque (:target — sem JavaScript) */
+section:target {
+  background: rgba(253, 172, 47, 0.08);
+  outline: 3px solid var(--sirene);
+  outline-offset: -3px;
+}
+
+/* ===== Hero (composição editorial assimétrica) ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 88vh;
+  padding: 4rem 1.25rem;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.hero-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-tag {
+  font-family: var(--fonte-dado);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  border: 1px solid var(--tempestade);
+  padding: 0.35rem 0.9rem;
+}
+
+.hero h1 {
+  font-family: var(--fonte-sinal);
+  font-weight: 400;
+  font-size: clamp(3rem, 10vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.hero-lead {
+  max-width: 44ch;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: rgba(8, 27, 64, 0.85);
+}
+
+.hero-frase {
+  max-width: 40ch;
+  font-family: var(--fonte-dado);
+  font-size: 0.9rem;
+  color: rgba(8, 27, 64, 0.65);
+}
+
+/* painel compacto de operação (substitui as pílulas soltas) */
+.hero-painel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-dado);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(8, 27, 64, 0.75);
+  margin-top: 0.75rem;
+}
+
+.hero-painel > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  background: rgba(8, 27, 64, 0.06);
+  border: 1px solid rgba(8, 27, 64, 0.25);
+}
+
+.hero-painel b:not(.chip) {
+  font-weight: 600;
+  color: var(--tempestade);
+  background: var(--sirene);
+  padding: 0.05rem 0.4rem;
+}
+
+.hero-painel b.ativo {
+  background: var(--tempestade);
+  color: var(--papel);
+}
+
+/* etiqueta de status com intensidade crescente do alarme */
+.chip {
+  display: inline-block;
+  font-family: var(--fonte-dado);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid currentColor;
+  padding: 0.05rem 0.4rem;
+}
+
+.chip[data-nivel="atencao"] {
+  background: var(--sirene);
+  color: var(--tempestade);
+  border-color: var(--sirene);
+}
+
+.chip[data-nivel="alerta"] {
+  background: var(--sirene);
+  color: var(--tempestade);
+  border-color: var(--tempestade);
+  box-shadow: inset 0 0 0 2px var(--tempestade);
+}
+
+.chip[data-nivel="emergencia"] {
+  background: var(--tempestade);
+  color: var(--sirene);
+  border-color: var(--sirene);
+}
+
+.nota-dados {
+  font-family: var(--fonte-dado);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(8, 27, 64, 0.5);
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--fonte-dado);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: transform 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.botao:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.botao-primario {
+  background: var(--tempestade);
+  color: var(--papel);
+}
+
+.botao-primario:hover {
+  background: var(--sirene);
+  color: var(--tempestade);
+}
+
+.botao-fantasma {
+  border: 2px solid var(--tempestade);
+  color: var(--tinta);
+}
+
+.botao-fantasma:hover {
+  background: var(--sirene);
+  border-color: var(--sirene);
+  color: var(--tempestade);
+}
+
+/* ===== Cena 3D do hero (produto protagonista) ===== */
+.hero-cena-wrap {
+  position: relative;
+  width: min(640px, 100%);
+}
+
+/* etiqueta técnica de identificação do equipamento */
+.cena-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  font-family: var(--fonte-dado);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--tempestade);
+  color: var(--papel);
+  border: 1px solid rgba(251, 232, 207, 0.3);
+  padding: 0.35rem 0.6rem;
+}
+
+/* fora do hero a cena começa quase na borda do arquivo,
+   então a etiqueta vira placa acima da cena em vez de
+   cobrir a imagem (que flutua livre abaixo dela) */
+.cena-livre .cena-tag,
+.galeria-item .cena-tag {
+  position: static;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+/* cena 3D do posto de monitoramento (fundo transparente) */
+.hero-cena,
+.cena-img {
+  width: 100%;
+  filter: drop-shadow(0 20px 28px rgba(8, 27, 64, 0.3));
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* faixa de sinalização na base da cena */
+.cena-faixa {
+  display: block;
+  height: 10px;
+  width: min(320px, 60%);
+  margin: 0.25rem auto 0;
+  background: var(--faixa);
+}
+
+/* cena 3D flutuante fora do hero (mesmo tratamento do hero:
+   sem moldura, sombra própria, etiqueta e faixa de sinalização;
+   nunca ocupa a largura inteira da página) */
+.cena-livre {
+  position: relative;
+  width: min(560px, 92%);
+  margin: 0 auto 2rem;
+}
+
+/* ===== Seções ===== */
+section {
+  padding: 4rem 1.25rem;
+  scroll-margin-top: 90px;
+}
+
+.cabeca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+/* barra de alarme acima de cada título */
+.cabeca::before {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 6px;
+  background: var(--faixa);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-dado);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+/* marcador do alarme junto à etiqueta */
+.tag::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--sirene);
+}
+
+section h2 {
+  font-family: var(--fonte-sinal);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--tinta);
+}
+
+/* placa técnica que abriga um ícone de equipamento */
+.placa {
+  position: relative;
+  display: inline-block;
+  border: 1px solid rgba(8, 27, 64, 0.35);
+  padding: 1.35rem 1.6rem 1.1rem;
+  margin: 0 auto 1.25rem;
+  background: var(--branco);
+}
+
+.placa::after {
+  content: attr(data-id);
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--fonte-dado);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  background: var(--sirene);
+  color: var(--tempestade);
+  padding: 2px 6px;
+}
+
+.placa img {
+  width: 56px;
+}
+
+section > p {
+  max-width: 60ch;
+  margin: 0 auto 0.75rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.nota-central {
+  text-align: center;
+  margin: 1.5rem auto 0;
+}
+
+/* ===== Painel de monitoramento (estação hidrológica) ===== */
+.painel {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--tempestade);
+  color: var(--papel);
+  border: 1px solid rgba(8, 27, 64, 0.5);
+  box-shadow: 0 24px 48px rgba(8, 27, 64, 0.25);
+}
+
+.painel-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--fonte-dado);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 232, 207, 0.85);
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid rgba(251, 232, 207, 0.2);
+}
+
+.painel-sistema {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sirene);
+}
+
+/* indicador de atividade (pulsa) */
+.ponto-ativo {
+  width: 8px;
+  height: 8px;
+  background: var(--sirene);
+  animation: pulsar 1.6s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  50% { opacity: 0.3; }
+}
+
+.painel-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.painel-medicao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.painel-medicao .chip {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+}
+
+.painel-rotulo {
+  display: block;
+  font-family: var(--fonte-dado);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(251, 232, 207, 0.6);
+  margin-bottom: 0.35rem;
+}
+
+.painel-valor {
+  font-family: var(--fonte-dado);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 7vw, 4.2rem);
+  line-height: 1;
+  color: var(--sirene);
+}
+
+/* régua horizontal do painel (escala 0–2 m) */
+.painel-regua {
+  position: relative;
+  height: 14px;
+}
+
+.painel-regua ul {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+  list-style: none;
+  background: rgba(251, 232, 207, 0.08);
+  padding: 2px;
+}
+
+.painel-regua li {
+  flex: 1;
+}
+
+.painel-regua .zona-normal     { background: rgba(251, 232, 207, 0.2); }
+.painel-regua .zona-atencao    { background: rgba(253, 172, 47, 0.4); }
+.painel-regua .zona-alerta     { background: rgba(253, 172, 47, 0.75); }
+.painel-regua .zona-emergencia { background: var(--sirene); }
+
+/* marcador da última leitura (0,38 m em escala de 0 a 2 m = 19%) */
+.painel-marcador {
+  position: absolute;
+  top: -8px;
+  bottom: -6px;
+  left: 19%;
+  width: 2px;
+  background: var(--papel);
+}
+
+.painel-marcador::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -3px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid var(--papel);
+}
+
+.painel-escala {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  font-family: var(--fonte-dado);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: rgba(251, 232, 207, 0.55);
+}
+
+.painel-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-family: var(--fonte-dado);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(251, 232, 207, 0.75);
+}
+
+.painel-info b {
+  font-weight: 600;
+  color: var(--sirene);
+}
+
+.painel-contadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-top: 1px solid rgba(251, 232, 207, 0.15);
+  padding-top: 1rem;
+}
+
+.contador {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte-dado);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(251, 232, 207, 0.55);
+}
+
+.contador b {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--papel);
+}
+
+/* ===== Fluxo de operação (sequência real: 01 a 04) ===== */
+.fluxo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  max-width: 960px;
+  margin: 2.5rem auto 0;
+}
+
+.fluxo li {
+  flex: 1 1 200px;
+  max-width: 230px;
+  background: var(--branco);
+  border: 1px solid rgba(8, 27, 64, 0.25);
+  border-top: 4px solid var(--sirene);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.fluxo-num {
+  display: block;
+  font-family: var(--fonte-dado);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--tinta);
+  border-bottom: 4px solid var(--sirene);
+  width: fit-content;
+  margin: 0 auto 0.35rem;
+  padding-bottom: 0.1rem;
+}
+
+.fluxo h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0.35rem 0;
+}
+
+.fluxo p {
+  font-size: 0.88rem;
+  color: rgba(8, 27, 64, 0.75);
+}
+
+/* ===== Régua limnimétrica ampliada (protagonista dos objetivos) ===== */
+.regua-ampla {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.75rem;
+  max-width: 560px;
+  margin: 2rem auto 0;
+  min-height: 360px;
+}
+
+/* nomes dos níveis alinhados às faixas */
+.regua-niveis {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.regua-niveis li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: var(--fonte-dado);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+/* trilho com as 4 zonas por intensidade do alarme */
+.regua-trilho {
+  width: 56px;
+  background: linear-gradient(180deg,
+    var(--sirene) 0 25%,
+    rgba(253, 172, 47, 0.75) 25% 50%,
+    rgba(253, 172, 47, 0.4) 50% 75%,
+    rgba(8, 27, 64, 0.12) 75% 100%);
+  border: 1px solid rgba(8, 27, 64, 0.35);
+}
+
+/* divisórias das faixas */
+.regua-trilho::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background:
+    linear-gradient(rgba(8, 27, 64, 0.4), rgba(8, 27, 64, 0.4)) 0 25% / 100% 1px no-repeat,
+    linear-gradient(rgba(8, 27, 64, 0.4), rgba(8, 27, 64, 0.4)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(rgba(8, 27, 64, 0.4), rgba(8, 27, 64, 0.4)) 0 75% / 100% 1px no-repeat;
+}
+
+/* marcas de medição (0 a 4 m) */
+.regua-marcas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--fonte-dado);
+  font-size: 0.6rem;
+  color: rgba(8, 27, 64, 0.7);
+}
+
+.regua-marcas li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.regua-marcas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: rgba(8, 27, 64, 0.5);
+}
+
+/* ===== Cards (placas do boletim) ===== */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  background: var(--branco);
+  border: 1px solid rgba(8, 27, 64, 0.25);
+  border-top: 4px solid var(--sirene);
+  padding: 1.5rem;
+  padding-top: 1.75rem;
+  text-align: center;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sirene);
+}
+
+/* identificação técnica do equipamento no card */
+.card-id {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--fonte-dado);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  background: var(--sirene);
+  color: var(--tempestade);
+  padding: 2px 6px;
+}
+
+.card img {
+  width: 48px;
+  margin: 0 auto 0.75rem;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.card p {
+  font-size: 0.92rem;
+  color: rgba(8, 27, 64, 0.75);
+}
+
+/* ===== Formulário (ficha técnica) ===== */
+#formulario form {
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--branco);
+  border: 1px solid rgba(8, 27, 64, 0.25);
+  border-top: 4px solid var(--sirene);
+  padding: 1.75rem;
+}
+
+#formulario label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--fonte-dado);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+#formulario input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid rgba(8, 27, 64, 0.35);
+  border-radius: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+#formulario input:focus {
+  outline: none;
+  border-color: var(--sirene);
+}
+
+#formulario button {
+  padding: 0.85rem;
+  border: none;
+  background: var(--sirene);
+  color: var(--tempestade);
+  font-family: var(--fonte-dado);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+#formulario button:hover {
+  background: var(--tempestade);
+  color: var(--papel);
+}
+
+#formulario .nota-dados {
+  color: rgba(8, 27, 64, 0.55);
+}
+
+/* ===== Slideshow (registro de campo — cenas estáticas) ===== */
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 2.5rem auto 0;
+}
+
+.galeria-item {
+  flex: 1 1 280px;
+  max-width: 340px;
+  margin: 0;
+}
+
+/* ===== Rodapé ===== */
+footer {
+  background: var(--tempestade);
+  color: var(--papel);
+  padding: 2.5rem 1.25rem 1.25rem;
+}
+
+/* faixa de sinalização no topo do rodapé */
+footer::before {
+  content: "";
+  display: block;
+  height: 6px;
+  margin: -2.5rem -1.25rem 2rem;
+  background: var(--faixa);
+}
+
+.footer-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.footer-coluna img {
+  width: 40px;
+  margin-bottom: 0.5rem;
+}
+
+.footer-coluna p {
+  font-size: 0.9rem;
+  color: rgba(251, 232, 207, 0.75);
+}
+
+.footer-coluna h3 {
+  font-family: var(--fonte-dado);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sirene);
+  margin-bottom: 0.6rem;
+}
+
+.footer-coluna ul {
+  list-style: none;
+}
+
+.footer-coluna a {
+  color: rgba(251, 232, 207, 0.9);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-coluna a:hover {
+  color: var(--sirene);
+}
+
+.footer-copy {
+  text-align: center;
+  font-family: var(--fonte-dado);
+  font-size: 0.72rem;
+  margin-top: 2rem;
+  color: rgba(251, 232, 207, 0.55);
+}
+
+/* ===== Responsividade (mobile-first) ===== */
+@media (min-width: 768px) {
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    flex: 1 1 240px;
+    max-width: 280px;
+  }
+
+  .footer-conteudo {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .footer-coluna {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+  }
+
+  nav ul {
+    margin-top: 0;
+  }
+
+  section {
+    padding: 4.5rem 3rem;
+  }
+
+  .hero {
+    min-height: 92vh;
+  }
+
+  /* composição assimétrica: texto 42% à esquerda, cena sangrando à direita */
+  .hero-conteudo {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    max-width: 1160px;
+    text-align: left;
+  }
+
+  .hero-texto {
+    flex: 0 0 44%;
+    align-items: flex-start;
+    z-index: 2;
+  }
+
+  .hero-painel {
+    justify-content: flex-start;
+  }
+
+  .hero-acoes {
+    justify-content: flex-start;
+  }
+
+  .hero-cena-wrap {
+    flex: 1;
+    margin-left: -2rem;
+    margin-right: -3rem;
+    z-index: 1;
+  }
+
+  .painel-corpo {
+    padding: 2rem;
+  }
+}
+
+/* ===== Movimento reduzido ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-cena,
+  .cena-img,
+  .ponto-ativo {
+    animation: none;
+  }
+
+  .botao,
+  .card,
+  .painel-marcador {
+    transition: none;
+  }
+}

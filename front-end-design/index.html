@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoAlerta — monitoramento do nível da água e alertas de enchente em áreas de risco de São Paulo.">
+  <title>EcoAlerta — Tecnologia para prevenir riscos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="#inicio" class="logo">
+      <img src="img/logo.svg" alt="Logotipo do EcoAlerta">
+      <span>EcoAlerta</span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#problema">Problema</a></li>
+        <li><a href="#tecnologia">Tecnologia</a></li>
+        <li><a href="#objetivos">Objetivos</a></li>
+        <li><a href="#publico">Público-alvo</a></li>
+        <li><a href="#beneficios">Benefícios</a></li>
+        <li><a href="#monitoramento">Monitoramento</a></li>
+        <li><a href="#formulario">Cadastre-se</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-conteudo">
+        <div class="hero-texto">
+          <span class="hero-tag">Sistema comunitário de alerta · São Paulo</span>
+          <h1>EcoAlerta</h1>
+          <p class="hero-lead">Monitoramento do nível da água e alertas em áreas de risco.</p>
+          <p class="hero-frase">Não podemos impedir a chuva. Podemos ajudar a cidade a se preparar.</p>
+          <div class="hero-painel">
+            <span>Sistema <b class="ativo">Ativo</b></span>
+            <span>Ponto 001</span>
+            <span>Chuva <b>33 mm/h</b></span>
+            <span>Nível <b>0,38 m</b></span>
+            <span>Status <b class="chip" data-nivel="normal">Normal</b></span>
+          </div>
+          <p class="nota-dados">Leitura simulada para demonstração.</p>
+          <div class="hero-acoes">
+            <a href="#monitoramento" class="botao botao-primario">Acompanhar monitoramento</a>
+            <a href="#problema" class="botao botao-fantasma">Entender o problema</a>
+          </div>
+        </div>
+        <div class="hero-cena-wrap">
+          <span class="cena-tag">EA-001 · Posto de monitoramento</span>
+          <img class="hero-cena" src="img/hero-cidade-3d.webp" alt="Cena 3D isométrica de uma rua de São Paulo alagada, com o posto de monitoramento EcoAlerta equipado com sensor, sirene e painel solar, e a régua de nível da água marcando de 1 a 4 metros">
+          <span class="cena-faixa" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="problema">
+      <div class="cabeca">
+        <span class="tag">Alerta ativo · Nível subindo</span>
+        <h2>Problema</h2>
+      </div>
+      <div class="cena-livre">
+        <span class="cena-tag">EA-002 · Ponto de alagamento</span>
+        <img class="cena-img" src="img/problema-cena.webp" alt="Cena 3D isométrica de uma avenida de São Paulo alagada pela chuva, com carro parado na água e posto de monitoramento EcoAlerta ao lado da régua de nível">
+        <span class="cena-faixa" aria-hidden="true"></span>
+      </div>
+      <p>Enchentes e alagamentos tomam as ruas de São Paulo a cada chuva forte.</p>
+      <p>Falta comunicação rápida entre Defesa Civil e moradores de áreas de risco.</p>
+    </section>
+
+    <section id="tecnologia">
+      <div class="cabeca">
+        <span class="tag">Sinal do sensor · Ativo</span>
+        <h2>Tecnologia</h2>
+      </div>
+      <div class="placa" data-id="EA-T01">
+        <img src="img/icones/sensor.svg" alt="Ícone de sensor eletrônico emitindo sinal">
+      </div>
+      <p>Arduino e sensor de nível de água monitoram os pontos de risco.</p>
+      <p>Python classifica o perigo e a página web informa a população.</p>
+      <ol class="fluxo">
+        <li>
+          <span class="fluxo-num">01</span>
+          <h3>Monitorar</h3>
+          <p>Sensor acompanha o nível da água.</p>
+        </li>
+        <li>
+          <span class="fluxo-num">02</span>
+          <h3>Identificar</h3>
+          <p>Limites definidos classificam a situação.</p>
+        </li>
+        <li>
+          <span class="fluxo-num">03</span>
+          <h3>Alertar</h3>
+          <p>LEDs e buzzer sinalizam o risco no local.</p>
+        </li>
+        <li>
+          <span class="fluxo-num">04</span>
+          <h3>Informar</h3>
+          <p>Esta página apresenta os dados à cidade.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="objetivos">
+      <div class="cabeca">
+        <span class="tag">Escala de risco oficial</span>
+        <h2>Objetivos</h2>
+      </div>
+      <p>Monitorar o nível da água e classificar em Normal, Atenção, Alerta ou Emergência.</p>
+      <p>Avisar os moradores com antecedência para reduzir riscos e perdas.</p>
+      <div class="regua-ampla" aria-hidden="true">
+        <ul class="regua-niveis">
+          <li>Emergência</li>
+          <li>Alerta</li>
+          <li>Atenção</li>
+          <li>Normal</li>
+        </ul>
+        <div class="regua-trilho"></div>
+        <ul class="regua-marcas">
+          <li>4,0 m</li>
+          <li>3,5 m</li>
+          <li>3,0 m</li>
+          <li>2,5 m</li>
+          <li>2,0 m</li>
+          <li>1,5 m</li>
+          <li>1,0 m</li>
+          <li>0,5 m</li>
+          <li>0,0 m</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="publico">
+      <div class="cabeca">
+        <span class="tag">Quem está na chuva</span>
+        <h2>Público-alvo</h2>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <span class="card-id">EA-P01</span>
+          <img src="img/icones/moradores.svg" alt="Ícone de grupo de moradores">
+          <h3>Moradores de áreas de risco</h3>
+          <p>Recebem alertas e sabem quando agir.</p>
+        </li>
+        <li class="card">
+          <span class="card-id">EA-P02</span>
+          <img src="img/icones/motorista.svg" alt="Ícone de motorista em um veículo">
+          <h3>Motoristas e motociclistas</h3>
+          <p>Evitam ruas alagadas e pontos de alagamento.</p>
+        </li>
+        <li class="card">
+          <span class="card-id">EA-P03</span>
+          <img src="img/icones/pedestre.svg" alt="Ícone de pedestre caminhando">
+          <h3>Pedestres e entregadores</h3>
+          <p>Encontram rotas seguras no dia a dia.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="beneficios">
+      <div class="cabeca">
+        <span class="tag">O que muda com o EcoAlerta</span>
+        <h2>Benefícios</h2>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <span class="card-id">EA-B01</span>
+          <img src="img/icones/tempo.svg" alt="Ícone de relógio marcando tempo">
+          <h3>Tempo para evacuar</h3>
+          <p>Alertas chegam antes da água subir.</p>
+        </li>
+        <li class="card">
+          <span class="card-id">EA-B02</span>
+          <img src="img/icones/rota.svg" alt="Ícone de seta indicando rota alternativa">
+          <h3>Rotas seguras</h3>
+          <p>Moradores e motoristas evitam pontos alagados.</p>
+        </li>
+        <li class="card">
+          <span class="card-id">EA-B03</span>
+          <img src="img/icones/defesa.svg" alt="Ícone de escudo com selo de verificação">
+          <h3>Apoio à Defesa Civil</h3>
+          <p>Dados locais reforçam a resposta oficial.</p>
+        </li>
+        <li class="card">
+          <span class="card-id">EA-B04</span>
+          <img src="img/icones/ods.svg" alt="Ícone de globo representando os ODS da ONU">
+          <h3>ODS 11 e ODS 13</h3>
+          <p>Cidades sustentáveis e ação climática.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="monitoramento">
+      <div class="cabeca">
+        <span class="tag">Estação hidrológica · Demonstração</span>
+        <h2>Monitoramento</h2>
+      </div>
+      <div class="painel">
+        <div class="painel-topo">
+          <span>EcoAlerta / Monitoramento</span>
+          <span class="painel-sistema"><i class="ponto-ativo" aria-hidden="true"></i>Sistema ativo</span>
+        </div>
+        <div class="painel-corpo">
+          <div class="painel-medicao">
+            <div>
+              <span class="painel-rotulo">Nível do rio · Ponto 001</span>
+              <span class="painel-valor">0,38 m</span>
+            </div>
+            <b class="chip" data-nivel="normal">Normal</b>
+          </div>
+          <div class="painel-regua" aria-hidden="true">
+            <ul>
+              <li class="zona-normal"></li>
+              <li class="zona-atencao"></li>
+              <li class="zona-alerta"></li>
+              <li class="zona-emergencia"></li>
+            </ul>
+            <span class="painel-marcador"></span>
+          </div>
+          <ul class="painel-escala" aria-hidden="true">
+            <li>0,0 m</li>
+            <li>0,5 m</li>
+            <li>1,0 m</li>
+            <li>1,5 m</li>
+            <li>2,0 m</li>
+          </ul>
+          <div class="painel-info">
+            <span>Sensor ativo</span>
+            <span>Última leitura <b>08:30</b></span>
+          </div>
+          <div class="painel-contadores">
+            <span class="contador"><b>12</b>Sensores ativos</span>
+            <span class="contador"><b>8</b>Pontos monitorados</span>
+            <span class="contador"><b>3</b>Alertas emitidos</span>
+          </div>
+        </div>
+      </div>
+      <p class="nota-dados nota-central">Dados de demonstração. Integração real com os sensores na fase final do projeto.</p>
+    </section>
+
+    <section id="formulario">
+      <div class="cabeca">
+        <span class="tag">Ficha de cadastro</span>
+        <h2>Cadastre-se para receber alertas</h2>
+      </div>
+      <form action="#" method="post">
+        <div>
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" required>
+        </div>
+        <div>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="regiao">Região de risco</label>
+          <input type="text" id="regiao" name="regiao" required>
+        </div>
+        <button type="submit">Quero receber alertas</button>
+        <p class="nota-dados">Dados usados apenas para demonstração do projeto.</p>
+      </form>
+
+      <div class="galeria">
+        <figure class="galeria-item">
+          <span class="cena-tag">EA-R01 · Viaduto</span>
+          <img class="cena-img" src="img/slide1.webp" alt="Cena 3D de viaduto alagado em São Paulo, com carro atravessando e régua de nível marcando risco de enchente">
+          <span class="cena-faixa" aria-hidden="true"></span>
+        </figure>
+        <figure class="galeria-item">
+          <span class="cena-tag">EA-R02 · Esquina</span>
+          <img class="cena-img" src="img/slide2.webp" alt="Cena 3D de esquina alagada com a estação de monitoramento EcoAlerta e régua marcando os níveis Normal, Atenção, Alerta e Emergência">
+          <span class="cena-faixa" aria-hidden="true"></span>
+        </figure>
+        <figure class="galeria-item">
+          <span class="cena-tag">EA-R03 · Marginal</span>
+          <img class="cena-img" src="img/slide3.webp" alt="Cena 3D de marginal alagada com carro em ruas secas e poste de monitoramento EcoAlerta medindo o nível da água">
+          <span class="cena-faixa" aria-hidden="true"></span>
+        </figure>
+      </div>
+      <p class="nota-dados nota-central">Registro de campo · Ponto 001</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-conteudo">
+      <div class="footer-coluna">
+        <img src="img/logo.svg" alt="Logotipo do EcoAlerta">
+        <p>EcoAlerta &mdash; monitoramento de água e alertas de enchente em São Paulo.</p>
+      </div>
+      <div class="footer-coluna">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#problema">Problema</a></li>
+          <li><a href="#tecnologia">Tecnologia</a></li>
+          <li><a href="#objetivos">Objetivos</a></li>
+          <li><a href="#publico">Público-alvo</a></li>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#monitoramento">Monitoramento</a></li>
+          <li><a href="#formulario">Cadastre-se</a></li>
+        </ul>
+      </div>
+      <div class="footer-coluna">
+        <h3>Projeto</h3>
+        <p>FIAP &mdash; Global Solution 2026.2</p>
+        <p>Engenharia de Software &mdash; 1&ordm; ano</p>
+        <p>ODS 11 e ODS 13 (ONU)</p>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 EcoAlerta &mdash; Lucas Rocha Guerra, Felipe Alves Costa, Rodrigo Aljonas de Lima e Enzo Bertola Coraine.</p>
+  </footer>
+</body>
+</html>
